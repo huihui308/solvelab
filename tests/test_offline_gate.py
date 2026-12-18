@@ -16,6 +16,13 @@ def test_cdn_url_fails(tmp_path):
     r = run(f)
     assert r.returncode == 1 and "external URL" in r.stdout
 
+def test_uppercase_scheme_url_fails(tmp_path):
+    # F3a: 大小写绕过 —— HTTPS:// 必须同样命中零外链
+    f = tmp_path / "d.html"
+    f.write_text('<script src="HTTPS://CDN.EXAMPLE.COM/x.js"></script>', encoding="utf-8")
+    r = run(f)
+    assert r.returncode == 1 and "[offline]" in r.stdout
+
 def test_xml_namespace_allowed(tmp_path):
     f = tmp_path / "c.svg"; f.write_text('<svg xmlns="http://www.w3.org/2000/svg"></svg>', encoding="utf-8")
     assert run(f).returncode == 0

@@ -12,10 +12,21 @@ def main(problem_dir: str) -> int:
         return 1
     check, answer, steps = p.get("check", {}), p.get("answer", {}), p.get("steps") or []
     errors = []
+    if not isinstance(check, dict):
+        errors.append("check must be an object")
+        check = {}
+    if not isinstance(answer, dict):
+        errors.append("answer must be an object")
+        answer = {}
+    if not isinstance(steps, list):
+        errors.append("steps must be a list")
+        steps = []
     if check.get("status") == "manual":
         if not check.get("verified"):
             errors.append("manual check requires verified date")
     else:
+        if check.get("engine") != "sympy":
+            errors.append("auto check requires engine=sympy")
         expr, value = check.get("expr"), answer.get("value")
         if not expr:
             errors.append("auto check requires check.expr")
@@ -28,7 +39,11 @@ def main(problem_dir: str) -> int:
                 errors.append(f"expr not parseable: {e}")
         if not isinstance(value, str):
             errors.append("answer.value must be a string")
-        elif not steps or value not in steps[-1].get("expr", ""):
+        elif not steps:
+            errors.append("answer value not found in last step expr")
+        elif not isinstance(steps[-1], dict):
+            errors.append("last step must be an object")
+        elif value not in steps[-1].get("expr", ""):
             errors.append("answer value not found in last step expr")
     for e in errors:
         print(f"[answer] {e}")
