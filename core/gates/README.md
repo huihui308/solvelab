@@ -1,8 +1,8 @@
 # 四道验收闸
 
-统一由 `core/gates/` 提供，三个 skill 只调用不复制。脚本待实现（骨架阶段）。
+统一由 `core/gates/` 提供，三个 skill 只调用不复制。已实现 ①②④（`check_answer.py` / `check_schema.py` / `check_offline.py`，统一入口 `check.sh`）；③ 读音闸 `lint_pron.py` 随计划 B 实现。
 
-| 闸 | 脚本（规划） | 查什么 | 不过后果 |
+| 闸 | 脚本 | 查什么 | 不过后果 |
 |---|---|---|---|
 | ① 答案闸 | `check_answer.py` | `problem.json` 的 `check` 复跑：`auto` 类 sympy 断言、答案∈末步骤 | 拒绝生成任何形态 |
 | ② schema 闸 | `check_schema.py` | 过 `../problem.schema.json`；`media` 引用路径存在 | 拒绝 |
