@@ -71,6 +71,7 @@
       "properties": {
         "engine": { "type": "string", "enum": ["sympy", "manual"] },
         "status": { "type": "string", "enum": ["auto", "manual"] },
+        "expr": { "type": "string", "description": "auto 类必填：sympy 表达式，求值须等于 answer.value" },
         "verified": {
           "type": "string",
           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
