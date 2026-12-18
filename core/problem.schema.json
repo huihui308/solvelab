@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "solvelab/problem.schema.json",
+  "title": "solvelab problem",
+  "description": "一道初中教辅题的唯一真相源。answer+steps 由建题阶段写入并过闸，三个 skill 只读投影。",
+  "type": "object",
+  "required": ["id", "subject", "grade", "source", "stem", "answer", "check"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z]+-g[789]-[0-9]{3,}$",
+      "description": "全局唯一：{subject}-g{grade}-{seq}，如 math-g8-001"
+    },
+    "subject": {
+      "type": "string",
+      "enum": ["math", "physics", "chemistry", "biology"]
+    },
+    "grade": {
+      "type": "integer",
+      "minimum": 7,
+      "maximum": 9
+    },
+    "chapter": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "required": ["type", "ref", "license"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "enum": ["textbook", "exam", "original", "adapted"] },
+        "ref": { "type": "string", "minLength": 1 },
+        "license": { "type": "string", "minLength": 1 }
+      },
+      "description": "出处与授权必填，防素材裸奔"
+    },
+    "stem": {
+      "type": "string",
+      "minLength": 1,
+      "description": "题面，LaTeX 用 $…$"
+    },
+    "answer": {
+      "type": "object",
+      "required": ["type", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "enum": ["exact", "choice", "proof"] },
+        "value": { "type": "string" },
+        "latex": { "type": "string" }
+      },
+      "description": "唯一真相源之一；三形态从它投影，禁止各写一份"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["why", "expr"],
+        "additionalProperties": false,
+        "properties": {
+          "why": { "type": "string" },
+          "expr": { "type": "string" }
+        }
+      },
+      "description": "唯一真相源之二；auto 类必须含最终答案表达式"
+    },
+    "check": {
+      "type": "object",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "engine": { "type": "string", "enum": ["sympy", "manual"] },
+        "status": { "type": "string", "enum": ["auto", "manual"] },
+        "verified": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "manual 类必填；auto 类建议填"
+        }
+      },
+      "description": "auto=引擎 sympy 可复跑断言；manual=证明/作图题人工核"
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "page": { "type": ["string", "null"] },
+        "video": { "type": ["string", "null"] },
+        "post": { "type": ["string", "null"] }
+      },
+      "description": "允许缺形态；引用路径必须真实存在（闸②查）"
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "difficulty": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

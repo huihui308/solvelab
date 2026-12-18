@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+*.pyc
+.env
+build/
+*.mp4
+.DS_Store
+.idea/
+.vscode/
+*.log
