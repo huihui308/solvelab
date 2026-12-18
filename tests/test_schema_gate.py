@@ -36,3 +36,12 @@ def test_broken_json_fails(tmp_path):
     (d / "problem.json").write_text("{nope", encoding="utf-8")
     r = run(d)
     assert r.returncode == 1
+
+def test_missing_required_field_fails(tmp_path):
+    write_problem(tmp_path / "nosrc")
+    p = json.loads((tmp_path / "nosrc" / "problem.json").read_text(encoding="utf-8"))
+    p.pop("source")
+    (tmp_path / "nosrc" / "problem.json").write_text(json.dumps(p, ensure_ascii=False), encoding="utf-8")
+    r = run(tmp_path / "nosrc")
+    assert r.returncode == 1
+    assert "[schema]" in r.stdout

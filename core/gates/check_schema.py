@@ -19,9 +19,11 @@ def main(problem_dir: str) -> int:
         errors.append("jsonschema missing: pip install -r requirements-dev.txt")
     except Exception as e:
         errors.append(str(e))
-    for key, rel in (problem.get("media") or {}).items():
-        if rel and not (pdir / rel).exists():
-            errors.append(f"media.{key} missing file: {rel}")
+    media = problem.get("media")
+    if isinstance(media, dict):
+        for key, rel in media.items():
+            if isinstance(rel, str) and rel and not (pdir / rel).exists():
+                errors.append(f"media.{key} missing file: {rel}")
     for e in errors:
         print(f"[schema] {e}")
     print("[schema] OK" if not errors else f"[schema] FAIL ({len(errors)})")
