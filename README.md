@@ -36,9 +36,8 @@ solvelab/
 ## 进度
 
 - [x] 建仓与设计定稿（2026-12-18）
-- [ ] core/gates 实现 + schema 校验测试
-- [ ] solvelab-page 最小可用
-- [ ] 10 题入库
-- [ ] solvelab-video / solvelab-post 最小可用
+- [x] core 三闸（答案/schema/版面）+ 测试（2026-12-18，读音闸随计划 B）
+- [x] solvelab-page 最小可用 + 首批 3 题全链过闸（计划 A）
+- [ ] 其余 7 题、solvelab-video、solvelab-post、③读音闸、真实发布（计划 B）
 
 License 待定。
