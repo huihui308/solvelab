@@ -36,3 +36,9 @@ def test_value_missing_from_last_step_fails(tmp_path):
           steps=[{"why": "算", "expr": "中间量 99"}])
     r = run(tmp_path / "d")
     assert r.returncode == 1 and "last step" in r.stdout
+
+def test_null_value_fails_without_traceback(tmp_path):
+    write(tmp_path / "e", {"engine": "sympy", "status": "auto", "expr": "2*1+1"}, value=None)
+    r = run(tmp_path / "e")
+    assert r.returncode == 1 and "[answer]" in r.stdout
+    assert "Traceback" not in r.stderr

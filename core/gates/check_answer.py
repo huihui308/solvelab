@@ -26,7 +26,9 @@ def main(problem_dir: str) -> int:
                     errors.append(f"expr {expr!r} != value {value!r}")
             except Exception as e:
                 errors.append(f"expr not parseable: {e}")
-        if not steps or value not in steps[-1].get("expr", ""):
+        if not isinstance(value, str):
+            errors.append("answer.value must be a string")
+        elif not steps or value not in steps[-1].get("expr", ""):
             errors.append("answer value not found in last step expr")
     for e in errors:
         print(f"[answer] {e}")
