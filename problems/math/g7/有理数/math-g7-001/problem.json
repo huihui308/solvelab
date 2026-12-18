@@ -1,0 +1,45 @@
+{
+  "id": "math-g7-001",
+  "subject": "math",
+  "grade": 7,
+  "chapter": "有理数",
+  "source": {
+    "type": "original",
+    "ref": "自编",
+    "license": "自编"
+  },
+  "stem": "计算 |−3| + |−5|",
+  "answer": {
+    "type": "exact",
+    "value": "8",
+    "latex": "8"
+  },
+  "steps": [
+    {
+      "why": "化简绝对值",
+      "expr": "|−3| = 3，|−5| = 5"
+    },
+    {
+      "why": "相加",
+      "expr": "3 + 5 = 8"
+    }
+  ],
+  "check": {
+    "engine": "sympy",
+    "status": "auto",
+    "expr": "Abs(-3)+Abs(-5)",
+    "verified": "2026-12-18"
+  },
+  "media": {
+    "page": "page/index.html",
+    "video": null,
+    "post": null
+  },
+  "meta": {
+    "difficulty": 1,
+    "tags": [
+      "有理数",
+      "绝对值"
+    ]
+  }
+}

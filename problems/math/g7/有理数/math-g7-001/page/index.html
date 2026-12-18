@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>题解</title>
+<style>
+body{font-family:system-ui,"Noto Sans SC",sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.7;color:#1a1a1a}
+.answer{background:#f4f6ff;border:1px #ccd solid;border-radius:8px;padding:.8rem 1rem;margin:1rem 0;cursor:pointer}
+.hidden{filter:blur(6px);user-select:none}
+pre.step{background:#f7f7f7;padding:.6rem .8rem;border-radius:6px;overflow-x:auto}
+.tag{font-size:.8rem;color:#666}
+</style>
+</head>
+<body>
+<h1 id="stem"></h1>
+<div class="tag" id="meta"></div>
+<h2>分步解析</h2>
+<div id="steps"></div>
+<div class="answer" id="answer" title="点击显示/隐藏">答案（点击切换）
+  <div id="ansval" class="hidden"></div>
+</div>
+<script id="problem-data" type="application/json">{"id": "math-g7-001", "subject": "math", "grade": 7, "chapter": "有理数", "source": {"type": "original", "ref": "自编", "license": "自编"}, "stem": "计算 |−3| + |−5|", "answer": {"type": "exact", "value": "8", "latex": "8"}, "steps": [{"why": "化简绝对值", "expr": "|−3| = 3，|−5| = 5"}, {"why": "相加", "expr": "3 + 5 = 8"}], "check": {"engine": "sympy", "status": "auto", "expr": "Abs(-3)+Abs(-5)", "verified": "2026-12-18"}, "media": {"page": null, "video": null, "post": null}, "meta": {"difficulty": 1, "tags": ["有理数", "绝对值"]}}</script>
+<script>
+const p = JSON.parse(document.getElementById("problem-data").textContent);
+document.getElementById("stem").textContent = p.stem;
+document.getElementById("meta").textContent =
+  [p.chapter, p.meta && p.meta.difficulty ? "难度 " + p.meta.difficulty : ""].filter(Boolean).join(" · ");
+const stepsEl = document.getElementById("steps");
+(p.steps || []).forEach(function (s, i) {
+  const wrap = document.createElement("div");
+  const strong = document.createElement("strong");
+  strong.textContent = "步骤 " + (i + 1) + " · " + s.why;
+  const pre = document.createElement("pre");
+  pre.className = "step";
+  pre.textContent = s.expr;
+  wrap.appendChild(strong); wrap.appendChild(pre);
+  stepsEl.appendChild(wrap);
+});
+document.getElementById("ansval").textContent = p.answer.latex || p.answer.value;
+document.getElementById("answer").addEventListener("click", function () {
+  document.getElementById("ansval").classList.toggle("hidden");
+});
+</script>
+</body>
+</html>

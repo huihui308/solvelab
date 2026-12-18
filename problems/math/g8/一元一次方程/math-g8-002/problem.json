@@ -1,0 +1,45 @@
+{
+  "id": "math-g8-002",
+  "subject": "math",
+  "grade": 8,
+  "chapter": "一元一次方程",
+  "source": {
+    "type": "original",
+    "ref": "自编",
+    "license": "自编"
+  },
+  "stem": "解方程 2x + 5 = 13",
+  "answer": {
+    "type": "exact",
+    "value": "4",
+    "latex": "4"
+  },
+  "steps": [
+    {
+      "why": "移项",
+      "expr": "2x = 13 − 5 = 8"
+    },
+    {
+      "why": "系数化 1",
+      "expr": "x = 8 ÷ 2 = 4"
+    }
+  ],
+  "check": {
+    "engine": "sympy",
+    "status": "auto",
+    "expr": "(13-5)/2",
+    "verified": "2026-12-18"
+  },
+  "media": {
+    "page": "page/index.html",
+    "video": null,
+    "post": null
+  },
+  "meta": {
+    "difficulty": 2,
+    "tags": [
+      "一元一次方程",
+      "移项"
+    ]
+  }
+}
