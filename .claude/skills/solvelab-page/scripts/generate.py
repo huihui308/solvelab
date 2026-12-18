@@ -15,7 +15,8 @@ def main(problem_dir: str) -> int:
     if "__PROBLEM_DATA__" not in tpl:
         print("[page] template missing __PROBLEM_DATA__")
         return 1
-    data = json.dumps(problem, ensure_ascii=False)
+    # `<` 转成 JSON 合法转义，防止题面字段里的 </script> 或 <!-- 提前闭合数据岛标签
+    data = json.dumps(problem, ensure_ascii=False).replace("<", "\\u003c")
     out = pdir / "page" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(tpl.replace("__PROBLEM_DATA__", data), encoding="utf-8")
